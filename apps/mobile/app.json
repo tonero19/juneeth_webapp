@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Juneeth Consulting",
+    "slug": "juneeth-consulting",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "juneeth-webapp-factory",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @juneeth/web dev",
+    "dev:mobile": "pnpm --filter @juneeth/mobile start",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "test:e2e": "pnpm --filter @juneeth/web test:e2e",
+    "factory:verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
