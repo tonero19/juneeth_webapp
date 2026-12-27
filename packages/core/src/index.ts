@@ -31,4 +31,9 @@ export const SITE_METADATA = {
   brandName: "Juneeth Consulting",
   domain: "https://juneethconsulting.de",
   announcementText: "Limited Offer: Get €150 OFF Use code: EARLYBIRD150",
+  promoCode: "EARLYBIRD150",
 } as const;
+
+export * from "./navigation";
+export * from "./catalog";
+export * from "./landing";

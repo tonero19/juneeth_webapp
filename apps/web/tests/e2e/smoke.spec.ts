@@ -12,7 +12,11 @@ test.describe("Factory Smoke Harness", () => {
 
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { name: "Juneeth Consulting" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: "We help leaders build high-performing agile organisations that scale.",
+      })
+    ).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

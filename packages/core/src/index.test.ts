@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { applyPromoCode, SITE_METADATA } from "./index";
+import {
+  applyPromoCode,
+  calculateCartTotals,
+  COURSE_CATALOG,
+  filterCourses,
+  NAV_LINKS,
+  ROADMAP_STEPS,
+  SITE_METADATA,
+} from "./index";
 
 describe("applyPromoCode", () => {
   it("applies EARLYBIRD150 case-insensitively", () => {
@@ -29,8 +37,30 @@ describe("applyPromoCode", () => {
   });
 });
 
-describe("SITE_METADATA", () => {
-  it("exposes brand name", () => {
+describe("R-01 shared domain models", () => {
+  it("exposes 11 courses and resources in COURSE_CATALOG", () => {
+    expect(COURSE_CATALOG).toHaveLength(11);
+  });
+
+  it("filters courses by query", () => {
+    const matches = filterCourses("Scrum Master");
+    expect(matches.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("calculates cart totals with EARLYBIRD150", () => {
+    const totals = calculateCartTotals(
+      [{ courseId: "leading-safe", quantity: 1 }],
+      "EARLYBIRD150"
+    );
+    expect(totals.itemCount).toBe(1);
+    expect(totals.subtotalEur).toBe(1200);
+    expect(totals.promo.applied).toBe(true);
+    expect(totals.totalEur).toBe(1050);
+  });
+
+  it("exposes 9 desktop nav links and 6 roadmap steps", () => {
+    expect(NAV_LINKS).toHaveLength(9);
+    expect(ROADMAP_STEPS).toHaveLength(6);
     expect(SITE_METADATA.brandName).toBe("Juneeth Consulting");
   });
 });
