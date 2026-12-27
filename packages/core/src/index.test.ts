@@ -4,6 +4,8 @@ import {
   calculateCartTotals,
   COURSE_CATALOG,
   filterCourses,
+  getAllCourseSlugs,
+  getCourseDetailBySlug,
   NAV_LINKS,
   recommendCoursePath,
   ROADMAP_STEPS,
@@ -101,5 +103,21 @@ describe("R-02 recommendCoursePath", () => {
       goal: "certify",
     });
     expect(rec.course.id).toBe("leading-safe");
+  });
+});
+
+describe("R-03 course details", () => {
+  it("resolves all 11 course slugs", () => {
+    const slugs = getAllCourseSlugs();
+    expect(slugs).toHaveLength(11);
+    for (const slug of slugs) {
+      const detail = getCourseDetailBySlug(slug);
+      expect(detail).toBeDefined();
+      expect(detail?.outcomes.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("returns undefined for unknown slug", () => {
+    expect(getCourseDetailBySlug("non-existent-slug")).toBeUndefined();
   });
 });
