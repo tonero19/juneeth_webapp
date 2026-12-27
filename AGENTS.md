@@ -18,12 +18,13 @@ This repository is an AI-assisted **Software Factory** for reproducing and evolv
 1. **Spec-First**: Never implement a route, component, or integration without a matching entry in `factory/specs/ROUTES.md` and `factory/specs/TRACEABILITY.md`.
 2. **Shared Core**: Business logic (pricing, promo codes, course catalog, form validation, route metadata) lives in `packages/core` and is never duplicated between `apps/web` and `apps/mobile`.
 3. **Token Fidelity**: Colors, typography, and spacing come from `packages/tokens` (matching `factory/specs/DESIGN_TOKENS.md`).
-4. **Harness-Gated**: Every change must pass the factory verification gate before merge:
+4. **Harness-Gated**: Every change must pass the local factory verification gate AND the remote GitHub Actions **Factory Verification Gate** (`gh run list -R tonero19/juneeth_webapp --limit 1`) before proceeding to the next step:
    - Typecheck (`pnpm typecheck`)
    - Lint (`pnpm lint`)
    - Unit tests (`pnpm test`)
    - Production build (`pnpm build`)
    - E2E & smoke harness (`pnpm test:e2e`)
+   - Remote CI status (`gh run list` → `conclusion: success`)
 5. **No Unverified Claims**: Report only observed command outputs, file paths, and test results.
 
 ## 3. Standard Commands
