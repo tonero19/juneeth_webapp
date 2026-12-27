@@ -5,6 +5,7 @@ import {
   COURSE_CATALOG,
   filterCourses,
   NAV_LINKS,
+  recommendCoursePath,
   ROADMAP_STEPS,
   SITE_METADATA,
 } from "./index";
@@ -62,5 +63,43 @@ describe("R-01 shared domain models", () => {
     expect(NAV_LINKS).toHaveLength(9);
     expect(ROADMAP_STEPS).toHaveLength(6);
     expect(SITE_METADATA.brandName).toBe("Juneeth Consulting");
+  });
+});
+
+describe("R-02 recommendCoursePath", () => {
+  it("recommends free workshop for newcomers or explorers", () => {
+    const rec = recommendCoursePath({
+      role: "newcomer",
+      experience: "beginner",
+      goal: "certify",
+    });
+    expect(rec.course.id).toBe("free-safe-workshop");
+  });
+
+  it("recommends LPM for portfolio goal", () => {
+    const rec = recommendCoursePath({
+      role: "leader",
+      experience: "experienced",
+      goal: "portfolio",
+    });
+    expect(rec.course.id).toBe("safe-lpm");
+  });
+
+  it("recommends RTE for scrum masters aiming to lead an ART", () => {
+    const rec = recommendCoursePath({
+      role: "scrum_master",
+      experience: "experienced",
+      goal: "lead_art",
+    });
+    expect(rec.course.id).toBe("safe-rte");
+  });
+
+  it("recommends Leading SAFe for leaders certifying", () => {
+    const rec = recommendCoursePath({
+      role: "leader",
+      experience: "intermediate",
+      goal: "certify",
+    });
+    expect(rec.course.id).toBe("leading-safe");
   });
 });

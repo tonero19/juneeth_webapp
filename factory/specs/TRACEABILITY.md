@@ -6,5 +6,5 @@ Tracks every specification ID from `ROUTES.md` and `PRD.md` to its implementatio
 | --- | --- | --- | --- | --- | --- | --- |
 | F-00 | Software Factory Health Check | `src/index.ts` | `src/app/page.tsx` | `src/App.tsx` | `packages/core/src/index.test.ts`, `apps/web/tests/e2e/smoke.spec.ts` | Active |
 | R-01 | Landing Page (`/`) | `src/catalog.ts`, `src/navigation.ts`, `src/landing.ts` | `src/app/page.tsx`, `src/components/*` | `src/App.tsx` | `packages/core/src/index.test.ts`, `apps/web/tests/e2e/landing.spec.ts` | Active |
-| R-02 | Trainings Catalog (`/courses`) | `CourseCatalog` | Planned | Planned | Planned | Pending |
+| R-02 | Trainings Catalog (`/courses`) | `src/catalog.ts`, `src/placement.ts` | `src/app/courses/page.tsx`, `src/components/courses/*` | `src/App.tsx` | `packages/core/src/index.test.ts`, `apps/web/tests/e2e/courses.spec.ts` | Active |
 | R-03 | Course Detail (`/b/[slug]`) | `CourseCatalog`, `PromoEngine` | Planned | Planned | Planned | Pending |

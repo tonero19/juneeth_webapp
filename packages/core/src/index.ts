@@ -37,3 +37,4 @@ export const SITE_METADATA = {
 export * from "./navigation";
 export * from "./catalog";
 export * from "./landing";
+export * from "./placement";

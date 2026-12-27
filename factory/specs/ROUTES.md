@@ -3,7 +3,7 @@
 | ID | Route | Title / Purpose | Status | Priority |
 | --- | --- | --- | --- | --- |
 | R-01 | `/` | Landing page (Hero + Live Metrics, Path Selector, VS Comparison, 6-Step Roadmap, Course Finder, FAQ Strip, Catalog Grid) | Implemented | P0 |
-| R-02 | `/courses` | Trainings & SAFe® Certification Catalog | Planned | P0 |
+| R-02 | `/courses` | Trainings & SAFe® Certification Catalog | Implemented | P0 |
 | R-03 | `/b/[slug]` | 11 Course & Resource Detail Pages (`ZxMj9`, `oCvwe`, `Jj6du`, `4U8mz`, `wWI52`, `m6CtM`, `qbPHN`, `SW3aE`, `DAIN7`, `paRLS`, `qyuRY`) | Planned | P0 |
 | R-04 | `/corporate` | Enterprise Solutions & Organisational Agility Rollout | Planned | P1 |
 | R-05 | `/contact` | Contact & Multi-field Enquiry Form | Planned | P1 |
