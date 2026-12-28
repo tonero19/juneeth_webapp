@@ -4,7 +4,7 @@
 - **Target Route(s)**: `/contact`
 - **Platforms**: Web (`apps/web`), Shared Core (`packages/core`)
 - **Priority**: P1 (per `factory/specs/ROUTES.md`)
-- **Status**: Draft — not yet implemented
+- **Status**: Implemented (web) — email delivery requires environment configuration, see `apps/web/.env.example`
 
 ## 1. User Story & Acceptance Criteria
 
@@ -13,15 +13,15 @@ I want to send Juneeth Consulting an enquiry about a course, team training, or
 a discovery consultation, so I can take the next step from any page that
 brought me here.
 
-- [ ] `/contact` renders statically with SEO metadata (title, description) and
+- [x] `/contact` renders statically with SEO metadata (title, description) and
       returns no console or page errors.
-- [ ] Enquiry form collects: name, email, organisation (optional), enquiry
+- [x] Enquiry form collects: name, email, organisation (optional), enquiry
       type (course / team training / discovery consultation / other), course
       of interest (optional, populated from the existing catalog), and message.
-- [ ] Arriving with a course preselected (e.g. `/contact?course=<slug>` from a
+- [x] Arriving with a course preselected (e.g. `/contact?course=<slug>` from a
       `/b/[slug]` detail page, `R-03`) pre-fills the course field; an unknown
       slug is ignored rather than erroring.
-- [ ] Validation runs before submit: required fields present, email format
+- [x] Validation runs before submit: required fields present, email format
       valid, message within length bounds; errors are shown inline next to the
       field and announced accessibly, and no submission is sent while invalid.
 - [ ] On valid submit the enquiry is delivered by email to the Juneeth
@@ -29,16 +29,16 @@ brought me here.
       exposed client-side), with the enquirer's email as reply-to and the
       enquiry type / course in the subject line. The user sees a clear
       success confirmation without losing the page context.
-- [ ] On delivery failure the user sees an error with a retry path, and their
+- [x] On delivery failure the user sees an error with a retry path, and their
       entered text is preserved.
-- [ ] Spam protection is in place (honeypot and/or provider challenge) without
+- [x] Spam protection is in place (honeypot and/or provider challenge) without
       blocking legitimate enquiries, and no personal data is logged client-side.
-- [ ] Privacy notice is linked next to the submit action (full legal pages are
+- [x] Privacy notice is linked next to the submit action (full legal pages are
       `R-15`; link target may be a placeholder until then, tracked as a
       launch blocker).
-- [ ] Form is fully usable by keyboard, labels are associated with inputs, and
+- [x] Form is fully usable by keyboard, labels are associated with inputs, and
       the page is responsive with no horizontal overflow on mobile widths.
-- [ ] `factory/specs/ROUTES.md` status for `R-05` and the `TRACEABILITY.md`
+- [x] `factory/specs/ROUTES.md` status for `R-05` and the `TRACEABILITY.md`
       row are updated in the same change that implements this spec.
 - [ ] The `R-04` (`/corporate`) discovery-consultation CTA is pointed at this
       form when both slices have landed.

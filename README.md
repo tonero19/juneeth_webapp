@@ -23,3 +23,10 @@ pnpm factory:verify
 | **Shared Core** | [`packages/core/`](packages/core/) | Domain models, course catalog, promo logic, route registry |
 | **Web App** | [`apps/web/`](apps/web/) | Next.js App Router + Tailwind CSS + Playwright |
 | **Mobile App** | [`apps/mobile/`](apps/mobile/) | Expo React Native TypeScript app |
+
+## Enquiry Email Delivery
+
+`/contact` enquiries are emailed to the Juneeth Consulting inbox via SMTP.
+Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the inbox
+and SMTP values — see [docs/email-delivery.md](docs/email-delivery.md) for
+setup, local testing, production configuration, and troubleshooting.

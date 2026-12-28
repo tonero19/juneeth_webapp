@@ -39,3 +39,4 @@ export * from "./catalog";
 export * from "./landing";
 export * from "./placement";
 export * from "./course-details";
+export * from "./enquiry";
