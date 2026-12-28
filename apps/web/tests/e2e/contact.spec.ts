@@ -75,6 +75,25 @@ test.describe("R-05 Contact & Enquiry Form", () => {
     expect(errors).toEqual([]);
   });
 
+  test("pre-selects the enquiry type from ?type= and ignores unknown types", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+
+    await page.goto("/contact?type=discovery-consultation");
+    await expect(page.getByLabel("Enquiry type")).toHaveValue(
+      "discovery-consultation"
+    );
+
+    await page.goto("/contact?type=not-a-type");
+    await expect(page.getByLabel("Enquiry type")).toHaveValue("course");
+    await expect(
+      page.getByRole("heading", { name: "Contact Juneeth Consulting" })
+    ).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
+
   test("shows the success confirmation on a stubbed delivery", async ({ page }) => {
     const errors = collectErrors(page);
     await page.route("**/api/contact", async (route) => {

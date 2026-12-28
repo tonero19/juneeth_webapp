@@ -11,6 +11,10 @@ import {
   ROADMAP_STEPS,
   SITE_METADATA,
   validateEnquiry,
+  CORPORATE_DISCOVERY_CTA_HREF,
+  CORPORATE_ROLLOUT_PHASES,
+  ENQUIRY_TYPES,
+  getTeamTrainingOptions,
   type EnquiryInput,
 } from "./index";
 
@@ -184,5 +188,46 @@ describe("R-05 validateEnquiry", () => {
     for (const slug of getAllCourseSlugs()) {
       expect(validateEnquiry({ ...validEnquiry, courseSlug: slug })).toEqual([]);
     }
+  });
+});
+
+describe("R-04 corporate rollout and team training", () => {
+  it("exposes rollout phases in stable assess-to-sustain order", () => {
+    expect(CORPORATE_ROLLOUT_PHASES.length).toBeGreaterThan(0);
+    expect(CORPORATE_ROLLOUT_PHASES.map((phase) => phase.id)).toEqual([
+      "assess",
+      "pilot",
+      "scale",
+      "sustain",
+    ]);
+    const ids = CORPORATE_ROLLOUT_PHASES.map((phase) => phase.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const phase of CORPORATE_ROLLOUT_PHASES) {
+      expect(phase.title).not.toBe("");
+      expect(phase.summary).not.toBe("");
+      expect(phase.outcomes.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("links every team training option into the existing catalog", () => {
+    const options = getTeamTrainingOptions();
+    expect(options.length).toBeGreaterThan(0);
+    const ids = options.map((option) => option.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const option of options) {
+      if (option.catalogHref === "/courses") continue;
+      expect(option.catalogHref.startsWith("/b/")).toBe(true);
+      const slug = option.catalogHref.slice("/b/".length);
+      expect(getCourseDetailBySlug(slug)).toBeDefined();
+    }
+  });
+
+  it("points the discovery CTA at the R-05 form with a valid enquiry type", () => {
+    const url = new URL(CORPORATE_DISCOVERY_CTA_HREF, "https://example.com");
+    expect(url.pathname).toBe("/contact");
+    const type = url.searchParams.get("type");
+    expect(ENQUIRY_TYPES.some((enquiryType) => enquiryType.value === type)).toBe(
+      true
+    );
   });
 });

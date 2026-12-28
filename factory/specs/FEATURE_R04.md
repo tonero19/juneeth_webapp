@@ -4,7 +4,7 @@
 - **Target Route(s)**: `/corporate`
 - **Platforms**: Web (`apps/web`), Shared Core (`packages/core`)
 - **Priority**: P1 (per `factory/specs/ROUTES.md`)
-- **Status**: Draft — not yet implemented
+- **Status**: Implemented (web) — discovery CTA points at the R-05 enquiry form with type pre-selected; team training links into the existing catalog; no client logos/testimonials until R-12
 
 ## 1. User Story & Acceptance Criteria
 
@@ -13,23 +13,22 @@ Juneeth Consulting's corporate Agile transformation offer — consulting, team
 training, and discovery consultations — so I can judge fit for my organisation
 and take the next step.
 
-- [ ] `/corporate` renders statically with SEO metadata (title, description) and
+- [x] `/corporate` renders statically with SEO metadata (title, description) and
       returns no console or page errors.
-- [ ] Hero section states the enterprise offer (organisational agility rollout)
+- [x] Hero section states the enterprise offer (organisational agility rollout)
       with a primary call to action to book a discovery consultation.
-- [ ] Simulated live Agile metrics dashboard is shown, reusing the metrics
+- [x] Simulated live Agile metrics dashboard is shown, reusing the metrics
       pattern from the landing page (`R-01`) rather than duplicating its logic.
-- [ ] Organisational agility rollout is presented as a clear sequence of phases
+- [x] Organisational agility rollout is presented as a clear sequence of phases
       (e.g. assess → pilot → scale → sustain), each with a short description.
-- [ ] Team training options are listed and link into the existing catalog
+- [x] Team training options are listed and link into the existing catalog
       (`/courses`, `R-02`) and relevant course detail pages (`/b/[slug]`, `R-03`)
       instead of restating course data.
-- [ ] Discovery consultation call to action is present; until `R-05` (`/contact`)
-      lands it points to the booking link, and is swapped to the enquiry form
-      when `R-05` is implemented.
-- [ ] Page is responsive: single-column stacking on mobile widths, no horizontal
+- [x] Discovery consultation call to action is present and points at the
+      `R-05` enquiry form (`/contact?type=discovery-consultation`).
+- [x] Page is responsive: single-column stacking on mobile widths, no horizontal
       overflow, tap targets remain usable.
-- [ ] `factory/specs/ROUTES.md` status for `R-04` and the `TRACEABILITY.md` row
+- [x] `factory/specs/ROUTES.md` status for `R-04` and the `TRACEABILITY.md` row
       are updated in the same change that implements this spec.
 
 ## 2. Shared Core Contracts (`packages/core`)
@@ -78,11 +77,12 @@ All content is static data in core (no fetching), matching `catalog.ts`,
   decision; traceability should note web-only until then.
 - Real metrics data — the dashboard stays simulated, as on `R-01`.
 
-## 6. Open Questions
+## 6. Open Questions — resolved 2026-12-28
 
-1. Discovery consultation target: Cal.eu booking link now, enquiry form after
-   `R-05`, or both side by side?
-2. Which team training options should be featured, and do they map 1:1 to
-   existing catalog courses or to corporate-only packages?
-3. Any client logos / testimonials cleared for use on this page, or does that
-   wait for `R-12` (`/course-reviews`)?
+1. Discovery consultation target: the `R-05` enquiry form with enquiry type
+   pre-selected (`/contact?type=discovery-consultation`). Add a Cal.eu link
+   later only if one is supplied.
+2. Team training maps to existing catalog courses by audience; no
+   corporate-only packages or prices until there is a real offer to publish.
+3. No client logos / testimonials yet; that waits for `R-12`
+   (`/course-reviews`). Rollout outcomes fill that space.
