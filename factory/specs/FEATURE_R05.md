@@ -41,7 +41,7 @@ brought me here.
 - [x] `factory/specs/ROUTES.md` status for `R-05` and the `TRACEABILITY.md`
       row are updated in the same change that implements this spec.
 - [ ] The `R-04` (`/corporate`) discovery-consultation CTA is pointed at this
-      form when both slices have landed.
+      form when both slices have landed.....
 
 ## 2. Shared Core Contracts (`packages/core`)
 
