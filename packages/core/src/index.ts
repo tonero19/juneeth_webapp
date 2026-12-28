@@ -40,3 +40,4 @@ export * from "./landing";
 export * from "./placement";
 export * from "./course-details";
 export * from "./enquiry";
+export * from "./corporate";
