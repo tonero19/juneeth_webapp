@@ -10,6 +10,8 @@ import {
   recommendCoursePath,
   ROADMAP_STEPS,
   SITE_METADATA,
+  validateEnquiry,
+  type EnquiryInput,
 } from "./index";
 
 describe("applyPromoCode", () => {
@@ -119,5 +121,68 @@ describe("R-03 course details", () => {
 
   it("returns undefined for unknown slug", () => {
     expect(getCourseDetailBySlug("non-existent-slug")).toBeUndefined();
+  });
+});
+
+describe("R-05 validateEnquiry", () => {
+  const validEnquiry: EnquiryInput = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    organisation: "Example GmbH",
+    type: "course",
+    courseSlug: "Jj6du",
+    message: "I would like to know more about the next POPM cohort.",
+  };
+
+  it("accepts a complete valid enquiry", () => {
+    expect(validateEnquiry(validEnquiry)).toEqual([]);
+  });
+
+  it("accepts an enquiry without optional fields", () => {
+    expect(
+      validateEnquiry({
+        name: "Ada Example",
+        email: "ada@example.com",
+        type: "other",
+        message: "Hello, I have a question about your trainings.",
+      })
+    ).toEqual([]);
+  });
+
+  it("reports missing name, email, and message", () => {
+    const errors = validateEnquiry({
+      name: "",
+      email: "",
+      type: "course",
+      message: "",
+    });
+    expect(errors.map((error) => error.field)).toEqual(["name", "email", "message"]);
+  });
+
+  it("rejects a malformed email address", () => {
+    const errors = validateEnquiry({ ...validEnquiry, email: "not-an-email" });
+    expect(errors.map((error) => error.field)).toEqual(["email"]);
+  });
+
+  it("rejects an over-length message", () => {
+    const errors = validateEnquiry({
+      ...validEnquiry,
+      message: "x".repeat(2001),
+    });
+    expect(errors.map((error) => error.field)).toEqual(["message"]);
+  });
+
+  it("rejects an unknown course slug", () => {
+    const errors = validateEnquiry({
+      ...validEnquiry,
+      courseSlug: "non-existent-slug",
+    });
+    expect(errors.map((error) => error.field)).toEqual(["courseSlug"]);
+  });
+
+  it("accepts every catalog slug", () => {
+    for (const slug of getAllCourseSlugs()) {
+      expect(validateEnquiry({ ...validEnquiry, courseSlug: slug })).toEqual([]);
+    }
   });
 });
